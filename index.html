@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Никола Тесла</title>
+    
+    <!-- Подключение шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Подключение иконок FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --bg-color: #050a14; /* Глубокий темный */
+            --card-bg: #0b1221;
+            --neon-blue: #00f3ff; /* Электрический голубой */
+            --neon-glow: rgba(0, 243, 255, 0.4);
+            --gold: #d4af37; /* Старое золото */
+            --text-main: #e0e0e0;
+            --header-height: 70px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- SCROLLBAR --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-blue);
+            border-radius: 4px;
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(5, 10, 20, 0.95);
+            border-bottom: 1px solid var(--neon-blue);
+            box-shadow: 0 0 15px var(--neon-glow);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            backdrop-filter: blur(5px);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+
+        nav a i {
+            font-size: 1.1rem;
+        }
+
+        /* Эффект при наведении (Hover) и Активная ссылка */
+        nav a:hover, nav a.active {
+            color: #fff;
+            background: rgba(0, 243, 255, 0.1);
+            box-shadow: 0 0 15px var(--neon-glow), inset 0 0 5px var(--neon-blue);
+            border: 1px solid var(--neon-blue);
+            text-shadow: 0 0 8px var(--neon-blue);
+        }
+
+        /* Адаптив Header: скрываем текст на узких экранах */
+        @media (max-width: 768px) {
+            nav span {
+                display: none;
+            }
+            nav ul {
+                gap: 15px;
+            }
+            nav a {
+                padding: 10px;
+                border-radius: 50%; /* Круглые кнопки на мобильных */
+            }
+        }
+
+        /* --- MAIN CONTENT WRAPPER --- */
+        main {
+            margin-top: var(--header-height);
+            min-height: 100vh;
+            padding-bottom: 50px;
+            opacity: 1;
+            transition: opacity 0.4s ease-in-out;
+        }
+
+        .fade-out {
+            opacity: 0;
+        }
+
+        /* --- COMMON PAGE STYLES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Hero Section (Главная) */
+        .hero {
+            height: calc(100vh - var(--header-height));
+            background: linear-gradient(rgba(5, 10, 20, 0.7), rgba(5, 10, 20, 0.9)), 
+                        url('https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?q=80&w=1974&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0px #000, 0 0 20px var(--gold);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-bottom: 40px;
+            color: #fff;
+        }
+
+        .btn-glow {
+            padding: 15px 40px;
+            background: transparent;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .btn-glow:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 30px var(--neon-blue);
+        }
+
+        /* Подменю разделов (Table of Contents) */
+        .sub-nav {
+            position: sticky;
+            top: 80px;
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--gold);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            z-index: 90;
+        }
+
+        .sub-nav button {
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 5px 10px;
+            transition: 0.3s;
+            border-bottom: 1px solid transparent;
+        }
+
+        .sub-nav button:hover {
+            color: var(--neon-blue);
+            border-bottom: 1px solid var(--neon-blue);
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+
+        /* Секции контента */
+        .section-block {
+            margin-bottom: 60px;
+            padding: 30px;
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Декор углов */
+        .section-block::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 30px; height: 30px;
+            border-top: 2px solid var(--neon-blue);
+            border-left: 2px solid var(--neon-blue);
+        }
+        .section-block::after {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 0;
+            width: 30px; height: 30px;
+            border-bottom: 2px solid var(--neon-blue);
+            border-right: 2px solid var(--neon-blue);
+        }
+
+        .section-block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 243, 255, 0.15);
+        }
+
+        .section-title {
+            color: var(--neon-blue);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--gold);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .content-flex {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .content-flex img {
+            width: 40%;
+            border-radius: 4px;
+            border: 1px solid var(--gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        @media (max-width: 800px) {
+            .content-flex {
+                flex-direction: column;
+            }
+            .content-flex img {
+                width: 100%;
+            }
+        }
+
+        /* Стили для страницы Изобретений (Сетка) */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .invention-card {
+            background: #0f1829;
+            padding: 20px;
+            border: 1px solid #333;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .invention-card:hover {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px var(--neon-glow);
+        }
+
+        .invention-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            margin-bottom: 15px;
+            filter: sepia(20%) contrast(120%);
+        }
+
+        /* Стиль для внешних ссылок */
+        .link-ext {
+            color: var(--neon-blue);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--neon-blue);
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+        .link-ext:hover {
+             color: #fff;
+             border-bottom: 1px solid #fff;
+        }
+
+        /* Стили для мифов */
+        .myth-block {
+            border-left: 4px solid var(--gold);
+            padding-left: 20px;
+            margin-bottom: 40px;
+        }
+        .myth-truth {
+            color: #4caf50;
+            font-weight: bold;
+        }
+        .myth-lie {
+            color: #f44336;
+            text-decoration: line-through;
+            opacity: 0.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.9rem;
+            background: #020408;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-bolt"></i> TESLA
+        </div>
+        <nav>
+            <ul>
+                <!-- Иконки с названиями -->
+                <li><a href="#" class="nav-link active" data-page="home">
+                    <i class="fa-solid fa-house"></i> <span>Главная</span>
+                </a></li>
+                <li><a href="#" class="nav-link" data-page="bio">
+                    <i class="fa-solid fa-scroll"></i> <span>Биография</span>
+                </a></li>
+                <li><a href="#" class="nav-link" data-page="inventions">
+                    <i class="fa-solid fa-lightbulb"></i> <span>Изобретения</span>
+                </a></li>
+                <li><a href="#" class="nav-link" data-page="myths">
+                    <i class="fa-solid fa-user-secret"></i> <span>Мифы</span>
+                </a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main id="main-content">
+        <!-- Сюда JS будет загружать контент -->
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>"Вам принадлежит настоящее, мне принадлежит будущее", — Н. Тесла</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA OBJECTS (DATABASE) ---
+        const pagesData = {
+            home: {
+                title: "Главная",
+                hasSubNav: false,
+                content: `
+                    <div class="hero">
+                        <h1>Властелин Молний</h1>
+                        <p>Человек, который изобрёл XX век. Узнай историю забытого гения, который мечтал дать миру бесплатную энергию.</p>
+                        <button class="btn-glow" onclick="navigateTo('bio')">Узнать Историю</button>
+                    </div>
+                    <div class="container">
+                        <div class="section-block">
+                            <h2 style="color: var(--gold); text-align: center;">Добро пожаловать</h2>
+                            <p style="text-align: center; margin-top: 20px;">
+                                Никола Тесла — это не просто имя из учебника физики. Это человек, который подарил нам переменный ток, радиоуправление и мечту о беспроводном мире. 
+                                <br><br>
+                                Исследуйте разделы сайта, чтобы узнать о его <a href="#" class="link-ext" onclick="navigateTo('inventions'); return false;">изобретениях</a> и разгадать <a href="#" class="link-ext" onclick="navigateTo('myths'); return false;">тайны</a> его жизни.
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            bio: {
+                title: "Биография",
+                hasSubNav: true,
+                subSections: [
+                    { id: 'childhood', name: 'Детство' },
+                    { id: 'usa', name: 'Переезд в США' },
+                    { id: 'war', name: 'Война Токов' },
+                    { id: 'sunset', name: 'Последние годы' }
+                ],
+                content: `
+                    <div class="container">
+                        <h1 style="text-align: center; margin-bottom: 40px;">Путь Гения</h1>
+                        
+                        <div id="childhood" class="section-block">
+                            <h2 class="section-title">Детство и Молнии</h2>
+                            <div class="content-flex">
+                                <img src="./images/Tesla_Sarony.jpg" alt="Молодой Тесла">
+                                <div>
+                                    <p>Никола родился ровно в полночь во время страшной грозы в 1856 году в Смиляне (современная Хорватия). Акушерка сказала: "Это будет дитя тьмы", но мать ответила: "Нет, света".</p>
+                                    <p>С детства он обладал странностями: видел вспышки света и детально визуализировал свои изобретения в голове, не нуждаясь в чертежах.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="usa" class="section-block">
+                            <h2 class="section-title">Америка и Эдисон</h2>
+                            <p>В 1884 году Тесла прибыл в Нью-Йорк. У него было всего 4 цента в кармане и рекомендательное письмо к Томасу Эдисону. "Я знаю двух великих людей, — писал Чарльз Бэтчелор. — Один из них — вы, второй — этот молодой человек".</p>
+                            <p>Однако их сотрудничество не задалось из-за разных подходов к работе и финансам.</p>
+                        </div>
+
+                        <div id="war" class="section-block">
+                            <h2 class="section-title">Война Токов</h2>
+                            <div class="content-flex">
+                                <div>
+                                    <p>Самое знаменитое противостояние в истории науки. Эдисон отстаивал постоянный ток (DC), который не мог передаваться далеко. Тесла предложил переменный ток (AC).</p>
+                                    <p>Кульминацией стала электрификация Всемирной выставки в Чикаго 1893 года и строительство ГЭС на Ниагарском водопаде. Система Теслы победила.</p>
+                                </div>
+                                <img src="./images/R.jfif" alt="Ниагарская ГЭС">
+                            </div>
+                        </div>
+
+                         <div id="sunset" class="section-block">
+                            <h2 class="section-title">Одиночество</h2>
+                            <p>Несмотря на гениальность, Тесла умер в бедности в номере отеля "Нью-Йоркер" в 1943 году. Он кормил голубей и до последнего дня работал над чертежами, которые позже изъяло ФБР.</p>
+                        </div>
+                    </div>
+                `
+            },
+            inventions: {
+                title: "Изобретения",
+                hasSubNav: true,
+                subSections: [
+                    { id: 'ac', name: 'Переменный ток' },
+                    { id: 'radio', name: 'Радио' },
+                    { id: 'tower', name: 'Башня Ворденклиф' }
+                ],
+                content: `
+                     <div class="container">
+                        <h1 style="text-align: center; margin-bottom: 40px;">Мастерская Будущего</h1>
+                        
+                        <div class="grid-container">
+                            <div id="ac" class="invention-card section-block">
+                                <img src="./images/R2.jfif" alt="Мотор переменного тока">
+                                <h3>
+                                    <a href="https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B4%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%B5%D0%BB%D1%8C" class="link-ext" target="_blank">
+                                        Асинхронный двигатель (Переменный ток)
+                                    </a>
+                                </h3>
+                                <p>Основа всей современной промышленности. Вращающееся магнитное поле заставляет ротор крутиться без прямого контакта щеток.</p>
+                            </div>
+
+                            <div id="radio" class="invention-card section-block">
+                                <img src="./images/44.jpg" alt="Радиоуправляемая лодка">
+                                <h3>
+                                    <a href="https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5" class="link-ext" target="_blank">
+                                        Телеавтомат (Радиоуправление)
+                                    </a>
+                                </h3>
+                                <p>В 1898 году Тесла показал радиоуправляемую лодку. Зрители искали внутри обезьяну, не веря, что волны могут управлять механизмом.</p>
+                            </div>
+
+                            <div class="invention-card section-block">
+                                <img src="./images/OIP (2).webp" alt="Катушка Теслы">
+                                <h3>
+                                    <a href="https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D1%83%D1%88%D0%BA%D0%B0_%D0%A2%D0%B5%D1%81%D0%BB%D1%8B" class="link-ext" target="_blank">
+                                        Катушка Теслы
+                                    </a>
+                                </h3>
+                                <p>Резонансный трансформатор, производящий высокое напряжение высокой частоты. Сегодня используется для шоу молний и в образовании.</p>
+                            </div>
+                        </div>
+
+                        <div id="tower" class="section-block" style="margin-top: 40px;">
+                            <h2 class="section-title">Башня Ворденклиф</h2>
+                            <div class="content-flex">
+                                <img src="./images/Без названия.webp" alt="Башня Ворденклиф">
+                                <div>
+                                    <p>Главная мечта Теслы — беспроводная передача электричества в любую точку планеты. Он начал строить гигантскую башню на Лонг-Айленде.</p>
+                                    <p>К сожалению, финансирование было прекращено Дж. П. Морганом, и башня была снесена в 1917 году.</p>
+                                    <p><i>Больше информации: <a href="https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D1%88%D0%BD%D1%8F_%D0%92%D0%BE%D1%80%D0%B4%D0%B5%D0%BD%D0%BA%D0%BB%D0%B8%D1%84" target="_blank" class="link-ext">Wikipedia</a></i></p>
+                                </div>
+                            </div>
+                        </div>
+                     </div>
+                `
+            },
+            myths: {
+                title: "Мифы и Тайны",
+                hasSubNav: false,
+                content: `
+                    <div class="container">
+                        <h1 style="text-align: center; margin-bottom: 40px;">Секретные Материалы</h1>
+
+                        <div class="section-block myth-block">
+                            <h2>Тунгусский метеорит</h2>
+                            <p class="myth-lie">Миф: Тесла случайно взорвал Тунгусский метеорит, проверяя "Луч смерти".</p>
+                            <p class="myth-truth">Реальность: В 1908 году у Теслы уже не было оборудования такой мощности, Башня Ворденклиф была обесточена.</p>
+                        </div>
+
+                        <div class="section-block myth-block">
+                            <h2>Лучи смерти (Teleforce)</h2>
+                            <p class="myth-lie">Миф: Оружие, способное уничтожать армии за секунды, спрятано правительством.</p>
+                            <p class="myth-truth">Реальность: Тесла описывал концепцию пучка заряженных частиц для обороны, но нет доказательств, что он построил рабочий прототип.</p>
+                            <img src="./images/Tesl.jpg" style="width: 100%; margin-top: 15px; border-radius: 4px; opacity: 0.8;" alt="Тесла в лаборатории">
+                        </div>
+
+                        <div class="section-block myth-block">
+                            <h2>Странности гения</h2>
+                            <p>Тесла был одержим числом 3 (мыл руки 3 раза подряд, обходил здания 3 раза). Он ненавидел жемчуг (отказывался говорить с женщинами в жемчужных ожерельях) и утверждал, что ему достаточно 2 часов сна в сутки.</p>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        // --- GLOBAL VARIABLES FOR STATE ---
+        const objScrollStartPage = {}; // Хранилище скролла
+        let currentPage = 'home';
+        const mainElement = document.getElementById('main-content');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        // --- CORE FUNCTIONS ---
+
+        // 1. Инициализация
+        function init() {
+            renderPage('home');
+        }
+
+        // 2. Функция восстановления скролла (как в задании)
+        function scrollStartPage(scrollValue) {
+            window.scrollTo({
+                top: scrollValue || 0, // Если значения нет, скроллим вверх
+                behavior: 'smooth' // Можно убрать smooth, если нужен мгновенный скачок при загрузке
+            });
+        }
+
+        // 3. Функция рендеринга страницы
+        function renderPage(pageKey) {
+            // Сохраняем скролл текущей страницы перед уходом
+            objScrollStartPage[currentPage] = window.pageYOffset;
+
+            // Анимация исчезновения
+            mainElement.classList.add('fade-out');
+
+            setTimeout(() => {
+                // Получаем данные новой страницы
+                const data = pagesData[pageKey];
+                
+                // Генерируем HTML подменю (если есть)
+                let subNavHTML = '';
+                if (data.hasSubNav && data.subSections) {
+                    subNavHTML = '<div class="container"><nav class="sub-nav">';
+                    data.subSections.forEach(sub => {
+                        subNavHTML += `<button onclick="scrollToSection('${sub.id}')">${sub.name}</button>`;
+                    });
+                    subNavHTML += '</nav></div>';
+                }
+
+                // Вставляем контент (Сначала подменю, потом основной контент)
+                mainElement.innerHTML = subNavHTML + data.content;
+
+                // Обновляем активный класс в меню
+                updateActiveLink(pageKey);
+
+                // Обновляем текущую страницу
+                currentPage = pageKey;
+
+                // Анимация появления
+                mainElement.classList.remove('fade-out');
+
+                // Восстанавливаем скролл для новой страницы
+                // Небольшая задержка, чтобы DOM успел отрисоваться
+                setTimeout(() => {
+                    scrollStartPage(objScrollStartPage[pageKey]);
+                }, 100);
+
+            }, 400); // Время совпадает с transition в CSS
+        }
+
+        // 4. Обновление подсветки меню
+        function updateActiveLink(pageKey) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageKey) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // 5. Внутренняя навигация (scrollTo) для подразделов
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                const headerOffset = 90; // Отступ для фиксированного хедера
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
+            }
+        }
+
+        // 6. Глобальная навигация (из JS onclick)
+        window.navigateTo = function(pageKey) {
+            renderPage(pageKey);
+        }
+
+        // --- EVENT LISTENERS ---
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetPage = link.getAttribute('data-page');
+                if (targetPage !== currentPage) {
+                    renderPage(targetPage);
+                }
+            });
+        });
+
+        // Запуск
+        init();
+
+    </script>
+</body>
+</html>
